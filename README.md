@@ -17,5 +17,16 @@
 - 未上传：约 10 个超 GitHub 100MB 硬限制的文件（`伊美.zip` 964MB、`1103.zip` 375MB、部分 MOV/MP4），以及两个成片 MP4（14.7MB / 72.2MB，受当前网络大请求体限制传输失败）；
 - 全部素材（含未上传部分）的完整索引见 `references/asset-index.md`，本地仍在 `C:\Users\12726\Desktop\新媒体运营`。
 
+## 大文件分片上传（Release: media-assets）
+超出 Git 单文件限制的素材已切分为 9MB 分片，上传在 GitHub Release `media-assets` 中（约 250 片，持续上传中）。
+
+**还原方法：**
+1. 打开 https://github.com/orange051020/yimei-zhiguang-ops/releases/tag/media-assets
+2. 下载所有 `part-*.bin` 到一个文件夹
+3. 运行 `python scripts/merge_release_parts.py <分片文件夹> <输出文件夹>`
+4. 脚本会按 tag 合并并输出 md5，对照 `references/asset-index.md` 核对大小
+
+分片 tag → 原文件对应见 `scripts/merge_release_parts.py` 的 MAP。已验证 72MB 视频的 9 个分片合并后与原文件 md5 完全一致。
+
 ## 安全提示
 本仓库为公开仓库，请勿将 Token、密码等凭据提交进来。本地 Skill 路径：`~/.workbuddy/skills/yimei-zhiguang-ops/`。
