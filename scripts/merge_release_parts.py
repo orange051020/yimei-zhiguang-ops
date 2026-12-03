@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""
+r"""
 把 GitHub Release 里下载的分片合并回原文件。
+
 用法：
 1. 从 https://github.com/orange051020/yimei-zhiguang-ops/releases/tag/media-assets
-   下载所有 part-*.bin 到同一个文件夹（如下载到 D:\parts）
+   下载所有 part-*.bin 到同一个文件夹（例：D:\parts）
 2. python merge_release_parts.py D:\parts D:\restored
-3. 按提示核对文件大小/哈希
+3. 按提示核对文件大小与 md5
 
-分片命名规则：part-<tag>_<序号>.bin
-  tag 与原始文件的对应见下方 MAP
+兼容两种命名：part-ymzip_003.bin（Release下载）、1127_000.part（本地切分）。
 """
-import os, sys, hashlib
+import os, sys, hashlib, re
 
 MAP = {
     '1127':  ('11月27日.mp4',              '视频成片', 72.2),
@@ -26,20 +26,28 @@ MAP = {
     'm6480': ('IMG_6480.MOV',              '原始视频', 106.0),
 }
 
+def parse(f):
+    """返回 (tag, idx) 或 None"""
+    m = re.match(r'part-(.+)[_-](\d+)\.bin$', f)
+    if m: return m.group(1), int(m.group(2))
+    m = re.match(r'(.+)_(\d+)\.part$', f)
+    if m: return m.group(1), int(m.group(2))
+    return None
+
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '.'
     dst = sys.argv[2] if len(sys.argv) > 2 else './restored'
     os.makedirs(dst, exist_ok=True)
     groups = {}
     for f in os.listdir(src):
-        if not f.startswith('part-') or not f.endswith('.bin'):
-            continue
-        body = f[5:-4]
-        if '-' in body:            # part-1127-000.bin（早期测试命名）
-            tag, idx = body.rsplit('-', 1)
-        else:                      # part-ymzip_003.bin
-            tag, idx = body.rsplit('_', 1)
-        groups.setdefault(tag, []).append((int(idx), os.path.join(src, f)))
+        p = parse(f)
+        if not p: continue
+        tag, idx = p
+        groups.setdefault(tag, []).append((idx, os.path.join(src, f)))
+
+    if not groups:
+        print('未找到任何分片。请确认目录', src)
+        return
 
     for tag, parts in sorted(groups.items()):
         parts.sort()
