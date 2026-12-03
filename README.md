@@ -17,16 +17,29 @@
 - 未上传：约 10 个超 GitHub 100MB 硬限制的文件（`伊美.zip` 964MB、`1103.zip` 375MB、部分 MOV/MP4），以及两个成片 MP4（14.7MB / 72.2MB，受当前网络大请求体限制传输失败）；
 - 全部素材（含未上传部分）的完整索引见 `references/asset-index.md`，本地仍在 `C:\Users\12726\Desktop\新媒体运营`。
 
-## 大文件分片上传（Release: media-assets）
-超出 Git 单文件限制的素材已切分为 9MB 分片，上传在 GitHub Release `media-assets` 中（约 250 片，持续上传中）。
+## 大文件下载（Release: media-assets）
+超出 Git 单文件限制的 12 个大文件（共 2.39GB）**已全部完整上传**，无需合并分片，直接点文件名下载即可：
 
-**还原方法：**
-1. 打开 https://github.com/orange051020/yimei-zhiguang-ops/releases/tag/media-assets
-2. 下载所有 `part-*.bin` 到一个文件夹
-3. 运行 `python scripts/merge_release_parts.py <分片文件夹> <输出文件夹>`
-4. 脚本会按 tag 合并并输出 md5，对照 `references/asset-index.md` 核对大小
+| 文件名 | 大小 | 原文件 |
+|---|---|---|
+| video-1127-final.mp4 | 72.2 MB | 11月27日.mp4 |
+| video-ispa-30s.mp4 | 14.7 MB | i人SPA-治愈按摩-30s.mp4 |
+| archive-yimei.zip | 963.9 MB | 伊美.zip |
+| archive-1103.zip | 374.7 MB | 1103.zip |
+| archive-2026-11-24.zip | 114.8 MB | 2026.11.24.zip |
+| video-IMG-6490.MOV | 142.4 MB | IMG_6490.MOV |
+| video-MVI-2647.MP4 | 116.8 MB | MVI_2647.MP4 |
+| video-MVI-2647-partial.bin | 116.8 MB | MVI_2647.MP4.baiduyun.p.downloading |
+| video-C0757-2.MP4 | 108.0 MB | C0757.MP4（素材目录） |
+| video-MVI-2647-copy.MP4 | 116.8 MB | MVI_2647(1).MP4 |
+| video-IMG-6480.MOV | 106.0 MB | IMG_6480.MOV |
+| video-C0757.MP4 | 108.0 MB | C0757.MP4（视频目录） |
 
-分片 tag → 原文件对应见 `scripts/merge_release_parts.py` 的 MAP。已验证 72MB 视频的 9 个分片合并后与原文件 md5 完全一致。
+下载地址：https://github.com/orange051020/yimei-zhiguang-ops/releases/tag/media-assets
+
+已逐一核对：GitHub 上每个文件的字节数与本地原文件完全一致。
+
+遗留的 10 个 `part-*.bin` 是中途改用直传前的冗余分片（对应文件已有完整版），**不需要下载**。如误下载，可用 `scripts/merge_release_parts.py` 合并核对。
 
 ## 安全提示
 本仓库为公开仓库，请勿将 Token、密码等凭据提交进来。本地 Skill 路径：`~/.workbuddy/skills/yimei-zhiguang-ops/`。
